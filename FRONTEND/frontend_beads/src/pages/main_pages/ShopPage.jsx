@@ -1,6 +1,7 @@
 
 import { useState, useEffect } from "react";
 import { useNavigate } from "react-router-dom";
+import Sidebar from "../../components/ui/Sidebar";
 import ProductCard from "../../components/ui/ProductCard";
 import { getAllProducts } from "../../api/admin/productApi";
 import { addToCart } from "../../api/cartApi";
@@ -71,32 +72,16 @@ export default function ShopPage() {
         <div className="grid grid-cols-1 lg:grid-cols-4 gap-8">
           {/* Sidebar */}
           <div className="lg:col-span-1">
-            <div className="bg-slate-50 p-6 rounded-lg">
-              <h3 className="font-semibold text-slate-900 mb-4">Categories</h3>
-              <div className="space-y-2">
-                <button
-                  onClick={() => setSelectedCategory("all")}
-                  className={`block w-full text-left px-3 py-2 rounded transition-colors ${
-                    selectedCategory === "all" ? "bg-slate-200 text-slate-900" : "text-slate-600 hover:bg-slate-100"
-                  }`}
-                >
-                  All Products
-                </button>
-                {categories.map((cat) => (
-                  <button
-                    key={cat}
-                    onClick={() => setSelectedCategory(cat)}
-                    className={`block w-full text-left px-3 py-2 rounded transition-colors ${
-                      selectedCategory === cat ? "bg-slate-200 text-slate-900" : "text-slate-600 hover:bg-slate-100"
-                    }`}
-                  >
-                    {cat}
-                  </button>
-                ))}
-              </div>
-            </div>
+            <Sidebar
+              tabs={[
+                { id: "all", label: "All Products", icon: "🛍️" },
+                ...categories.map((cat) => ({ id: cat, label: cat, icon: "🏷️" }))
+              ]}
+              activeTab={selectedCategory}
+              setActiveTab={setSelectedCategory}
+              showAdmin={true}
+            />
           </div>
-
           {/* Products Grid */}
           <div className="lg:col-span-3">
             {loading ? (

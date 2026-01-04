@@ -16,6 +16,16 @@ const NavItems = () => {
   const location = useLocation();
   return (
     <nav className="flex flex-col gap-1 p-4">
+      <Link
+        to="/"
+        className="flex items-center gap-3 rounded-lg px-3 py-2.5 text-sm font-medium transition-colors bg-sidebar-muted text-sidebar-foreground hover:bg-sidebar-accent hover:text-sidebar-accent-foreground mb-2"
+        style={{ border: '1px solid #e5e7eb' }}
+      >
+        <svg className="h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M15 19l-7-7 7-7" />
+        </svg>
+        Back to Main
+      </Link>
       {navItems.map((item) => (
         <Link
           key={item.path}

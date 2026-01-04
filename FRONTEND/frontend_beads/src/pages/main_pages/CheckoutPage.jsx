@@ -1,4 +1,5 @@
 import { useState, useEffect } from "react";
+import Sidebar from "../../components/ui/Sidebar";
 import { useNavigate } from "react-router-dom";
 import { getUserCart, clearCart } from "../../api/cartApi";
 import { getUserAddresses } from "../../api/addressApi";
@@ -124,7 +125,6 @@ const CheckoutPage = () => {
   return (
     <div className="min-h-screen py-8 sm:py-12" style={{ backgroundColor: "var(--background)" }}>
       <div className="max-w-7xl mx-auto px-4">
-        {/* Header */}
         <div className="mb-8">
           <h1 className="text-3xl sm:text-4xl font-serif font-bold mb-2" style={{ color: "var(--foreground)" }}>
             Checkout
@@ -134,8 +134,12 @@ const CheckoutPage = () => {
           </p>
         </div>
 
-        <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 lg:gap-8">
-          {/* Left Column - Forms */}
+        <div className="grid grid-cols-1 lg:grid-cols-4 gap-8">
+          {/* Sidebar */}
+          <div className="lg:col-span-1">
+            <Sidebar tabs={[]} activeTab={null} setActiveTab={() => {}} showAdmin={true} />
+          </div>
+          {/* Main Content */}
           <div className="lg:col-span-2 space-y-6">
             {/* Delivery Address Section */}
             <div className="p-6 rounded-xl border" style={{ backgroundColor: "var(--card)", borderColor: "var(--border)" }}>
@@ -318,7 +322,7 @@ const CheckoutPage = () => {
           </div>
 
           {/* Right Column - Order Summary */}
-          <div className="lg:sticky lg:top-6 h-fit">
+          <div className="lg:col-span-1 lg:sticky lg:top-6 h-fit">
             <div className="p-6 rounded-xl border" style={{ backgroundColor: "var(--card)", borderColor: "var(--border)" }}>
               <h2 className="text-xl font-serif font-bold mb-6" style={{ color: "var(--foreground)" }}>
                 Order Summary

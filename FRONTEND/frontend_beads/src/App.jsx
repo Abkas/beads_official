@@ -45,9 +45,56 @@ function App() {
     ["/login", "/signup"].includes(location.pathname);
   
   // Conditionally load admin.css only for admin routes
+
   useEffect(() => {
     if (location.pathname.startsWith("/admin")) {
       import("./admin.css");
+    } else {
+      // Restore main site theme variables from index.css
+      const mainTheme = document.createElement('style');
+      mainTheme.setAttribute('data-theme-fix', 'true');
+      mainTheme.innerHTML = `
+        :root {
+          --background: #faf8f6;
+          --foreground: #2a2620;
+          --card-bg: #ffffff;
+          --card-foreground: #2a2620;
+          --popover: #ffffff;
+          --popover-foreground: #2a2620;
+          --primary: #c9a87a;
+          --primary-foreground: #ffffff;
+          --secondary: #e8dcc8;
+          --secondary-foreground: #2a2620;
+          --muted: #f0ece3;
+          --muted-foreground: #8b8276;
+          --accent: #d4a574;
+          --accent-foreground: #ffffff;
+          --destructive: #dc2626;
+          --destructive-foreground: #ffffff;
+          --border: #e8dcc8;
+          --input: #f9f7f4;
+          --ring: #c9a87a;
+          --chart-1: #c9a87a;
+          --chart-2: #d4a574;
+          --chart-3: #e8dcc8;
+          --chart-4: #f0ece3;
+          --chart-5: #dcc6ae;
+          --radius: 0.625rem;
+          --text-muted: #8b8276;
+          --accent-light: #f5ede2;
+          --sidebar: oklch(0.985 0 0);
+          --sidebar-foreground: oklch(0.145 0 0);
+          --sidebar-primary: oklch(0.205 0 0);
+          --sidebar-primary-foreground: oklch(0.985 0 0);
+          --sidebar-accent: oklch(0.97 0 0);
+          --sidebar-accent-foreground: oklch(0.205 0 0);
+          --sidebar-border: oklch(0.922 0 0);
+          --sidebar-ring: oklch(0.708 0 0);
+        }
+      `;
+      // Remove any previous theme fix
+      document.querySelectorAll('style[data-theme-fix="true"]').forEach(e => e.remove());
+      document.head.appendChild(mainTheme);
     }
   }, [location.pathname]);
 

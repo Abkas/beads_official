@@ -1,5 +1,6 @@
 import { useState, useEffect } from "react";
 import { useNavigate } from "react-router-dom";
+import Sidebar from "../../components/ui/Sidebar";
 import ProfileInfo from "../../components/profile/ProfileInfo";
 import OrderHistory from "../../components/profile/OrderHistory";
 import AddressManager from "../../components/profile/AddressManager";
@@ -75,24 +76,7 @@ const AccountPage = () => {
         <div className="grid grid-cols-1 lg:grid-cols-4 gap-8">
           {/* Sidebar - Tabs */}
           <div className="lg:col-span-1">
-            <div className="space-y-2">
-              {tabs.map((tab) => (
-                <button
-                  key={tab.id}
-                  onClick={() => setActiveTab(tab.id)}
-                  className="w-full text-left px-4 py-4 rounded-lg transition-all duration-200 font-medium flex items-center gap-3 group"
-                  style={{
-                    backgroundColor: activeTab === tab.id ? "var(--accent)" : "transparent",
-                    color: activeTab === tab.id ? "white" : "var(--text-muted)",
-                    borderLeft:
-                      activeTab === tab.id ? `3px solid var(--primary)` : "3px solid transparent",
-                  }}
-                >
-                  <span className="text-lg">{tab.icon}</span>
-                  {tab.label}
-                </button>
-              ))}
-            </div>
+            <Sidebar tabs={tabs} activeTab={activeTab} setActiveTab={setActiveTab} showAdmin={true} />
           </div>
 
           {/* Main Content */}
